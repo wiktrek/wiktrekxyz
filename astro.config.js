@@ -2,6 +2,7 @@ import MillionLint from "@million/lint";
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
+import indexNow from "astro-indexnow";
 import react from "@astrojs/react";
 import vercel from "@astrojs/vercel";
 import { custom_pages } from "./data/data.json";
@@ -16,6 +17,15 @@ export default defineConfig({
   integrations: [
     mdx(),
     react(),
+    ...(process.env.VERCEL_ENV === "production"
+      ? [
+          indexNow({
+            key: "1dc1ceabaa85f4ece490bb23a8a1f2be",
+            buildOutputDir: "dist/client",
+            cacheDir: "node_modules/.cache",
+          }),
+        ]
+      : []),
     sitemap({
       customPages: custom_pages,
     }),
